@@ -1,0 +1,3 @@
+<view class="icon icon-{{name}} icon-{{size}}" style="{{color ? 'color:' + color : ''}}">
+  <view class="icon-inner"></view>
+</view>

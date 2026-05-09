@@ -1,0 +1,76 @@
+﻿<view class="museum-container">
+  <!-- 清明上河图背景 -->
+  <image class="page-bg" src="/images/清明上河图.jpg" mode="aspectFill"></image>
+  <view class="page-overlay"></view>
+  
+  <!-- 页面标题 -->
+  <view class="museum-header page-content">
+    <view class="header-title wanzi-border">
+      <view class="title-icon icon-museum"></view>
+      <text class="museum-title">晋商博物馆</text>
+    </view>
+    <text class="museum-subtitle">山西地图印章收集</text>
+  </view>
+
+  <!-- 地图拼图 -->
+  <view class="map-puzzle juanzhou-border page-content">
+    <text class="puzzle-title">三晋大地·票号版图</text>
+    <view class="puzzle-grid">
+      <view wx:for="{{cities}}" wx:key="id"
+            class="city-item wanzi-border {{item.collected ? 'collected' : ''}} {{!item.collected ? 'locked' : ''}}"
+            bindtap="showCityDetail" data-id="{{item.id}}">
+        <view class="city-placeholder">
+          <view class="city-icon icon-bank"></view>
+        </view>
+        <view wx:if="{{item.collected}}" class="city-seal icon-seal"></view>
+        <text class="city-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收集进度 -->
+  <view class="collection-info juancao-border page-content">
+    <view class="info-header">
+      <view class="info-icon icon-scroll"></view>
+      <text class="info-title">收集进度</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{collectedCount / cities.length * 100}}%"></view>
+    </view>
+    <text class="progress-text">{{collectedCount}} / {{cities.length}}</text>
+  </view>
+
+  <!-- 奖励预览 -->
+  <view class="rewards-preview juancao-border page-content" wx:if="{{collectedCount > 0}}">
+    <view class="rewards-header">
+      <view class="rewards-icon icon-trophy"></view>
+      <text class="rewards-title">已获得奖励</text>
+    </view>
+    <view class="rewards-list">
+      <view class="reward-item">
+        <view class="reward-icon icon-coin"></view>
+        <text>+{{collectedCount * 100}}</text>
+      </view>
+      <view class="reward-item">
+        <view class="reward-icon icon-star"></view>
+        <text>+{{collectedCount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions page-content">
+    <button class="btn-classical btn-seal-red" bindtap="scanQR">
+      <view class="btn-icon icon-camera"></view>
+      <text>扫描二维码收集印章</text>
+    </button>
+    <button class="btn-classical btn-outline" bindtap="backToMap">
+      <view class="btn-icon icon-back"></view>
+      <text>返回地图</text>
+    </button>
+    <button class="btn-classical btn-gold" bindtap="exportCertificate" wx:if="{{collectedCount === cities.length}}">
+      <view class="btn-icon icon-trophy"></view>
+      <text>导出纪念册</text>
+    </button>
+  </view>
+</view>

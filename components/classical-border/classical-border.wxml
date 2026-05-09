@@ -1,0 +1,16 @@
+<view class="classical-border border-{{type}}">
+  <!-- 四角装饰 -->
+  <view class="corner corner-tl"></view>
+  <view class="corner corner-tr"></view>
+  <view class="corner corner-bl"></view>
+  <view class="corner corner-br"></view>
+  <!-- 边框纹样 -->
+  <view class="border-pattern border-top"></view>
+  <view class="border-pattern border-right"></view>
+  <view class="border-pattern border-bottom"></view>
+  <view class="border-pattern border-left"></view>
+  <!-- 内容区域 -->
+  <view class="border-content">
+    <slot></slot>
+  </view>
+</view>

@@ -1,0 +1,22 @@
+{
+  "pages": [
+    "pages/intro/intro",
+    "pages/encyclopedia/encyclopedia",
+    "pages/quiz/quiz",
+    "pages/task/task",
+    "pages/designer/designer",
+    "pages/preview/preview",
+    "pages/museum/museum",
+    "pages/map/map",
+    "assets/images"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#5D3A1A",
+    "navigationBarTitleText": "晋商票号",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5E6D3"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

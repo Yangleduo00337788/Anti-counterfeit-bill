@@ -1,0 +1,99 @@
+﻿<view class="task-container">
+  <!-- 清明上河图背景 -->
+  <image class="page-bg" src="/images/清明上河图.jpg" mode="aspectFill"></image>
+  <view class="page-overlay"></view>
+  
+  <view class="task-header page-content">
+    <view class="game-title wanzi-border">
+      <view class="title-icon icon-task"></view>
+      <text>新任务来啦</text>
+    </view>
+    <view class="task-timer juancao-border" wx:if="{{taskTimer}}">
+      <view class="timer-icon icon-timer"></view>
+      <text>限时完成: {{taskTimer}}分钟</text>
+    </view>
+  </view>
+
+  <view class="task-card juanzhou-border page-content" wx:if="{{task}}">
+    <view class="task-badge">{{task.type}}</view>
+    <view class="task-type">
+      <view class="task-icon icon-scroll"></view>
+      <view>
+        <text class="task-name">{{task.name}}</text>
+        <view class="difficulty">
+          <view wx:for="{{[1,2,3]}}" wx:key="*this" 
+                class="star-item {{index < task.difficulty ? 'active' : ''}}">
+            <view class="icon-star"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="task-detail">
+      <view class="detail-item">
+        <text class="label">业务类型：</text>
+        <text class="value">{{task.type}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="label">任务描述：</text>
+        <text class="value">{{task.description}}</text>
+      </view>
+      <view class="detail-item" wx:if="{{task.from}}">
+        <text class="label">汇款人：</text>
+        <text class="value">{{task.from}}</text>
+      </view>
+      <view class="detail-item" wx:if="{{task.to}}">
+        <text class="label">收款人：</text>
+        <text class="value">{{task.to}}</text>
+      </view>
+      <view class="detail-item" wx:if="{{task.amount}}">
+        <text class="label">金额：</text>
+        <text class="value amount">{{task.amount}} 两银</text>
+      </view>
+      <view class="detail-item" wx:if="{{task.location}}">
+        <text class="label">地点：</text>
+        <text class="value">{{task.location}}</text>
+      </view>
+    </view>
+
+    <view class="game-tips juancao-border">
+      <view class="tips-title">
+        <view class="tips-icon icon-question"></view>
+        <text>任务提示</text>
+      </view>
+      <text class="tips-content">{{task.tips}}</text>
+    </view>
+    
+    <view class="task-rewards">
+      <view class="rewards-title">
+        <view class="rewards-icon icon-trophy"></view>
+        <text>任务奖励</text>
+      </view>
+      <view class="rewards-list">
+        <view class="reward-tag">
+          <view class="tag-icon icon-coin"></view>
+          <text>+{{task.coinReward || 300}}</text>
+        </view>
+        <view class="reward-tag">
+          <view class="tag-icon icon-fire"></view>
+          <text>+{{task.expReward || 150}}</text>
+        </view>
+        <view class="reward-tag" wx:if="{{task.specialReward}}">
+          <view class="tag-icon icon-seal"></view>
+          <text>{{task.specialReward}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="actions page-content">
+    <button class="btn-classical btn-outline" bindtap="rerollTask">
+      <view class="btn-icon icon-refresh"></view>
+      <text>重新抽取</text>
+    </button>
+    <button class="btn-classical btn-seal-red" bindtap="startDesign">
+      <view class="btn-icon icon-sparkle"></view>
+      <text>开始制作</text>
+    </button>
+  </view>
+</view>

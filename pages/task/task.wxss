@@ -1,0 +1,434 @@
+/* 任务页面 - 清明上河图风格 */
+@import "../../app.wxss";
+
+.task-container {
+  min-height: 100vh;
+  padding-bottom: 180rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 清明上河图背景图片 */
+.bg-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.3;
+  filter: sepia(30%) contrast(90%);
+}
+
+/* 背景遮罩层 */
+.task-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(245, 230, 211, 0.65) 0%, rgba(232, 212, 184, 0.75) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 任务头部 */
+.task-header {
+  text-align: center;
+  padding: 40rpx 30rpx;
+  background: linear-gradient(180deg, 
+    rgba(93, 58, 26, 0.95) 0%, 
+    rgba(139, 69, 19, 0.85) 100%
+  );
+  border-bottom: 3rpx solid #D4AF37;
+  position: relative;
+  z-index: 10;
+}
+
+.task-header::after {
+  content: '';
+  position: absolute;
+  bottom: -10rpx;
+  left: 0;
+  right: 0;
+  height: 10rpx;
+  background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, transparent 100%);
+}
+
+.game-title {
+  font-size: 44rpx;
+  color: #D4AF37;
+  font-weight: bold;
+  letter-spacing: 8rpx;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-title text {
+  display: inline;
+}
+
+/* 限时提示 */
+.task-timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  margin-top: 20rpx;
+  padding: 12rpx 32rpx;
+  background: rgba(196, 30, 58, 0.15);
+  border: 2rpx solid rgba(196, 30, 58, 0.4);
+  border-radius: 50rpx;
+  display: inline-flex;
+}
+
+.task-timer text {
+  color: #C41E3A;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+/* 任务卡片 */
+.task-card {
+  margin: 30rpx 24rpx;
+  position: relative;
+  z-index: 10;
+}
+
+.game-card {
+  background: linear-gradient(135deg, #FFFAF5 0%, #FFF5EB 100%);
+  border: 3rpx solid #D4AF37;
+  border-radius: 16rpx;
+  padding: 40rpx 32rpx;
+  box-shadow: 
+    0 8rpx 32rpx rgba(0, 0, 0, 0.12),
+    inset 0 0 40rpx rgba(212, 175, 55, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 卡片顶部装饰 */
+.game-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10rpx;
+  background: linear-gradient(90deg, #8B4513 0%, #D4AF37 50%, #8B4513 100%);
+}
+
+/* 印章装饰 */
+.game-card::after {
+  content: '票';
+  position: absolute;
+  bottom: 30rpx;
+  right: 30rpx;
+  width: 80rpx;
+  height: 80rpx;
+  border: 4rpx solid #C41E3A;
+  border-radius: 8rpx;
+  color: #C41E3A;
+  font-size: 40rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-15deg);
+  opacity: 0.4;
+}
+
+/* 任务徽章 */
+.task-badge {
+  position: absolute;
+  top: -16rpx;
+  right: 50rpx;
+  background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);
+  color: #FFF;
+  padding: 10rpx 28rpx;
+  border-radius: 50rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+  box-shadow: 0 4rpx 16rpx rgba(196, 30, 58, 0.4);
+  border: 2rpx solid #D4AF37;
+  z-index: 10;
+}
+
+/* 任务类型区域 */
+.task-type {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 36rpx;
+  padding-bottom: 30rpx;
+  border-bottom: 2rpx dashed rgba(139, 69, 19, 0.3);
+}
+
+.task-icon {
+  width: 100rpx;
+  height: 100rpx;
+  margin-right: 24rpx;
+  font-size: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bounce {
+  animation: iconBounce 2s ease-in-out infinite;
+}
+
+@keyframes iconBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12rpx); }
+}
+
+.task-name {
+  font-size: 42rpx;
+  color: #8B4513;
+  font-weight: bold;
+  letter-spacing: 4rpx;
+}
+
+/* 难度星级 */
+.difficulty {
+  display: flex;
+  gap: 8rpx;
+  margin-top: 12rpx;
+}
+
+.difficulty .star {
+  font-size: 28rpx;
+  opacity: 0.25;
+  filter: grayscale(100%);
+}
+
+.difficulty .star.active {
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+/* 任务详情 */
+.task-detail {
+  margin-bottom: 30rpx;
+}
+
+.detail-item {
+  display: flex;
+  margin-bottom: 20rpx;
+  line-height: 1.7;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid rgba(139, 69, 19, 0.1);
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #8B4513;
+  min-width: 140rpx;
+  font-weight: bold;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #5D3A1A;
+  flex: 1;
+}
+
+.amount {
+  color: #C41E3A;
+  font-weight: bold;
+  font-size: 34rpx;
+}
+
+/* 任务奖励 */
+.task-rewards {
+  margin-top: 24rpx;
+  padding-top: 24rpx;
+  border-top: 2rpx dashed rgba(139, 69, 19, 0.3);
+}
+
+.rewards-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #8B4513;
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.rewards-title text {
+  display: inline;
+}
+
+.rewards-list {
+  display: flex;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.reward-tag {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  padding: 10rpx 20rpx;
+  border-radius: 50rpx;
+  box-shadow: 0 3rpx 10rpx rgba(212, 175, 55, 0.4);
+}
+
+.reward-tag text {
+  font-size: 24rpx;
+  color: #5D3A1A;
+  font-weight: bold;
+}
+
+/* 提示卡片 */
+.game-tips {
+  background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);
+  border-left: 6rpx solid #D4AF37;
+  border-radius: 0 12rpx 12rpx 0;
+  padding: 24rpx;
+  margin: 24rpx;
+}
+
+.tips-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #8B4513;
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.tips-title text {
+  display: inline;
+}
+
+.tips-content {
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #5D3A1A;
+  display: block;
+}
+
+/* 底部操作按钮 */
+.actions {
+  position: fixed;
+  bottom: 50rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  padding: 0 40rpx;
+  box-sizing: border-box;
+  display: flex;
+  gap: 24rpx;
+  z-index: 100;
+}
+
+.actions button {
+  flex: 1;
+}
+
+.btn-game-secondary {
+  background: linear-gradient(135deg, #F5E6D3 0%, #E8D4B8 100%);
+  color: #8B4513;
+  border-radius: 50rpx;
+  padding: 28rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: 3rpx solid #8B4513;
+  box-shadow: 0 4rpx 16rpx rgba(139, 69, 19, 0.2);
+  letter-spacing: 2rpx;
+}
+
+.btn-game-start {
+  background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);
+  color: #FFF;
+  border-radius: 50rpx;
+  padding: 28rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: 3rpx solid #D4AF37;
+  box-shadow: 0 8rpx 24rpx rgba(196, 30, 58, 0.4);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 4rpx;
+}
+
+.btn-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* CSS图标样式 */
+.title-icon,
+.timer-icon,
+.task-icon,
+.tips-icon,
+.rewards-icon,
+.tag-icon {
+  display: inline-flex;
+  margin-right: 12rpx;
+  vertical-align: middle;
+}
+
+.title-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.task-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-right: 24rpx;
+}
+
+.tips-icon,
+.rewards-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.tag-icon {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+.btn-icon {
+  display: inline-flex;
+  margin-right: 12rpx;
+  vertical-align: middle;
+}
+
+.star-item {
+  display: inline-flex;
+  opacity: 0.25;
+  filter: grayscale(100%);
+}
+
+.star-item.active {
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+.star-item .icon-star {
+  width: 28rpx;
+  height: 28rpx;
+}

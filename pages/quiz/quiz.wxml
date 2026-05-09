@@ -1,0 +1,99 @@
+﻿<view class="quiz-container">
+  <!-- 清明上河图背景 -->
+  <image class="page-bg" src="/images/清明上河图.jpg" mode="aspectFill"></image>
+  <view class="page-overlay"></view>
+  
+  <!-- 快问快答界面 -->
+  <view class="quiz-game-screen">
+    <view class="quiz-game-header page-content">
+      <view class="quiz-progress-bar">
+        <view class="progress-fill" style="width: {{(currentIndex + 1) / questions.length * 100}}%"></view>
+        <view class="progress-icons">
+          <view wx:for="{{questions}}" wx:key="index" 
+                class="progress-dot {{currentIndex >= index ? 'active' : ''}}">
+            <view wx:if="{{currentIndex > index}}" class="dot-check icon-check"></view>
+          </view>
+        </view>
+      </view>
+      <view class="quiz-stats">
+        <view class="stat-box">
+          <text class="stat-label">题目</text>
+          <text class="stat-value">{{currentIndex + 1}}/{{questions.length}}</text>
+        </view>
+        <view class="stat-box score">
+          <text class="stat-label">得分</text>
+          <text class="stat-value">{{score}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="question-card wanzi-border page-content" wx:if="{{currentQuestion}}">
+      <text class="question-text">{{currentQuestion.question}}</text>
+      
+      <view class="options">
+        <view wx:for="{{currentQuestion.options}}" wx:key="index"
+              class="option juancao-border {{selectedOption === index ? 'selected' : ''}} {{showAnswer ? (index === currentQuestion.answer ? 'correct' : (selectedOption === index ? 'wrong' : '')) : ''}}"
+              bindtap="selectOption" data-index="{{index}}">
+          <text class="option-label">{{['甲', '乙', '丙', '丁'][index]}}</text>
+          <text class="option-text">{{item}}</text>
+        </view>
+      </view>
+
+      <view class="explanation juanzhou-border" wx:if="{{showAnswer}}">
+        <text class="explanation-title">解析</text>
+        <text class="explanation-text">{{currentQuestion.explanation}}</text>
+      </view>
+    </view>
+
+    <view class="actions page-content">
+      <button class="btn-classical btn-gold" bindtap="submitAnswer" wx:if="{{!showAnswer}}">
+        <view class="btn-icon icon-sparkle"></view>
+        <text>提交答案</text>
+      </button>
+      <button class="btn-classical btn-seal-red" bindtap="nextQuestion" wx:if="{{showAnswer}}">
+        <block wx:if="{{currentIndex < questions.length - 1}}">
+          <text>下一题</text>
+          <view class="btn-icon icon-next"></view>
+        </block>
+        <block wx:else>
+          <view class="btn-icon icon-trophy"></view>
+          <text>完成挑战</text>
+        </block>
+      </button>
+    </view>
+
+    <!-- 完成界面 -->
+    <view class="complete-modal" wx:if="{{showComplete}}">
+      <view class="modal-mask"></view>
+      <view class="modal-content game-result wanzi-border">
+        <view class="result-trophy icon-trophy"></view>
+        <view class="complete-title">
+          <text>挑战完成!</text>
+        </view>
+        <view class="score-display">
+          <text class="score-label">最终得分</text>
+          <text class="complete-score">{{score}}/{{questions.length}}</text>
+          <view class="stars">
+            <view wx:for="{{[1,2,3]}}" wx:key="*this" class="star-item {{score >= questions.length * item / 3 ? 'active' : ''}}">
+              <view class="icon-star"></view>
+            </view>
+          </view>
+        </view>
+        <view class="rewards">
+          <view class="reward-item">
+            <view class="reward-icon icon-coin"></view>
+            <text>+{{score * 50}} 金币</text>
+          </view>
+          <view class="reward-item">
+            <view class="reward-icon icon-fire"></view>
+            <text>+{{score * 20}} 经验</text>
+          </view>
+        </view>
+        <button class="btn-classical btn-seal-red" bindtap="goToTask">
+          <view class="btn-icon icon-next"></view>
+          <text>领取任务</text>
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

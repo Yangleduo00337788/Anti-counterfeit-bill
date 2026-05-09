@@ -1,0 +1,426 @@
+/* 博物馆页面 - 清明上河图风格 */
+@import "../../app.wxss";
+
+.museum-container {
+  min-height: 100vh;
+  padding-bottom: 160rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 清明上河图背景图片 */
+.bg-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.3;
+  filter: sepia(30%) contrast(90%);
+}
+
+/* 背景遮罩层 */
+.museum-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(245, 230, 211, 0.65) 0%, rgba(232, 212, 184, 0.75) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 页面标题区 */
+.museum-header {
+  background: linear-gradient(180deg, 
+    rgba(93, 58, 26, 0.95) 0%, 
+    rgba(139, 69, 19, 0.9) 100%
+  );
+  padding: 36rpx 30rpx;
+  text-align: center;
+  border-bottom: 3rpx solid #D4AF37;
+  position: relative;
+  z-index: 10;
+}
+
+.museum-header::after {
+  content: '';
+  position: absolute;
+  bottom: -10rpx;
+  left: 0;
+  right: 0;
+  height: 10rpx;
+  background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, transparent 100%);
+}
+
+.museum-title {
+  font-size: 44rpx;
+  color: #D4AF37;
+  font-weight: bold;
+  letter-spacing: 8rpx;
+  display: block;
+}
+
+.museum-subtitle {
+  font-size: 24rpx;
+  color: #F5DEB3;
+  margin-top: 12rpx;
+  display: block;
+  letter-spacing: 4rpx;
+}
+
+/* 地图拼图区域 */
+.map-puzzle {
+  margin: 30rpx 24rpx;
+  background: linear-gradient(135deg, rgba(255, 250, 245, 0.95) 0%, rgba(255, 245, 235, 0.95) 100%);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  border: 3rpx solid rgba(139, 69, 19, 0.2);
+  box-shadow: 0 6rpx 24rpx rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 10;
+}
+
+/* 卡片顶部装饰 */
+.map-puzzle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8rpx;
+  background: linear-gradient(90deg, #8B4513 0%, #D4AF37 50%, #8B4513 100%);
+  border-radius: 16rpx 16rpx 0 0;
+}
+
+.puzzle-title {
+  font-size: 32rpx;
+  color: #8B4513;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 2rpx solid rgba(139, 69, 19, 0.15);
+}
+
+.puzzle-title::before,
+.puzzle-title::after {
+  content: '◆';
+  color: #D4AF37;
+  font-size: 20rpx;
+  margin: 0 16rpx;
+}
+
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+}
+
+.city-item {
+  position: relative;
+  border: 3rpx solid rgba(139, 69, 19, 0.2);
+  border-radius: 12rpx;
+  padding: 16rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #F5E6D3 0%, #E8D4B8 100%);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.city-item:active {
+  transform: scale(0.96);
+}
+
+.city-item.collected {
+  background: linear-gradient(135deg, #FFF8DC 0%, #F5DEB3 100%);
+  border-color: #D4AF37;
+  box-shadow: 0 0 16rpx rgba(212, 175, 55, 0.3);
+}
+
+.city-item.locked {
+  opacity: 0.5;
+  filter: grayscale(50%);
+}
+
+.map-piece {
+  width: 100%;
+  height: 120rpx;
+  object-fit: contain;
+  border-radius: 8rpx;
+}
+
+.city-placeholder {
+  width: 100%;
+  height: 120rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  background: rgba(139, 69, 19, 0.1);
+  border-radius: 8rpx;
+}
+
+.city-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  width: 80rpx;
+  height: 80rpx;
+  opacity: 0.7;
+  font-size: 60rpx;
+}
+
+.city-name {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #5D3A1A;
+  font-weight: bold;
+}
+
+/* 收集信息区域 */
+.collection-info {
+  margin: 30rpx 24rpx;
+  background: linear-gradient(135deg, rgba(255, 250, 245, 0.95) 0%, rgba(255, 245, 235, 0.95) 100%);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  border: 3rpx solid rgba(139, 69, 19, 0.2);
+  box-shadow: 0 6rpx 24rpx rgba(0, 0, 0, 0.1);
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+/* 印章装饰 */
+.collection-info::after {
+  content: '藏';
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  width: 60rpx;
+  height: 60rpx;
+  border: 3rpx solid #C41E3A;
+  border-radius: 6rpx;
+  color: #C41E3A;
+  font-size: 32rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-10deg);
+  opacity: 0.4;
+}
+
+.info-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #8B4513;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 32rpx;
+  background: rgba(139, 69, 19, 0.15);
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin: 20rpx 0;
+  border: 2rpx solid rgba(139, 69, 19, 0.2);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #D4AF37 0%, #F5DEB3 50%, #D4AF37 100%);
+  transition: width 0.5s;
+  border-radius: 16rpx;
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: progressShine 2s infinite;
+}
+
+@keyframes progressShine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.progress-text {
+  font-size: 36rpx;
+  color: #C41E3A;
+  font-weight: bold;
+  display: block;
+  margin-top: 16rpx;
+}
+
+/* 奖励预览 */
+.rewards-preview {
+  margin: 30rpx 24rpx;
+  background: linear-gradient(135deg, rgba(255, 248, 225, 0.95) 0%, rgba(255, 236, 179, 0.95) 100%);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  border: 3rpx solid #D4AF37;
+  position: relative;
+  z-index: 10;
+}
+
+.rewards-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #8B4513;
+  display: block;
+  margin-bottom: 16rpx;
+  text-align: center;
+}
+
+.rewards-list {
+  display: flex;
+  justify-content: center;
+  gap: 24rpx;
+  flex-wrap: wrap;
+}
+
+.reward-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  padding: 12rpx 20rpx;
+  border-radius: 50rpx;
+  box-shadow: 0 3rpx 10rpx rgba(212, 175, 55, 0.4);
+}
+
+.reward-icon {
+  font-size: 28rpx;
+}
+
+.reward-item text {
+  font-size: 24rpx;
+  color: #5D3A1A;
+  font-weight: bold;
+}
+
+/* 底部操作按钮 */
+.actions {
+  position: fixed;
+  bottom: 50rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  padding: 0 40rpx;
+  box-sizing: border-box;
+  z-index: 100;
+}
+
+.actions button {
+  width: 100%;
+  margin-bottom: 16rpx;
+}
+
+.btn-scan {
+  background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);
+  color: #FFF;
+  border-radius: 50rpx;
+  padding: 32rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: 3rpx solid #D4AF37;
+  box-shadow: 0 8rpx 24rpx rgba(196, 30, 58, 0.4);
+  letter-spacing: 4rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-back {
+  background: linear-gradient(135deg, #F5E6D3 0%, #E8D4B8 100%);
+  color: #8B4513;
+  border-radius: 50rpx;
+  padding: 28rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: 3rpx solid #8B4513;
+  letter-spacing: 2rpx;
+}
+
+.btn-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* CSS图标样式 */
+.header-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 32rpx;
+  gap: 16rpx;
+}
+
+.title-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.city-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.city-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  width: 48rpx;
+  height: 48rpx;
+  opacity: 0.8;
+}
+
+.info-header,
+.rewards-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.info-icon,
+.rewards-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.reward-icon {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.btn-icon {
+  display: inline-flex;
+  margin-right: 12rpx;
+  vertical-align: middle;
+}

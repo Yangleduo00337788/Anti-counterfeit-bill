@@ -1,0 +1,72 @@
+<view class="preview-container">
+  <!-- 预览页面标题 -->
+  <view class="preview-header page-content">
+    <view class="preview-title">
+      <text>{{isSuccessMode ? '🎉 票据生成成功' : '票据预览'}}</text>
+    </view>
+    <view class="preview-subtitle">
+      <text>{{isSuccessMode ? '恭喜您成功制作了一张晋商票据' : '请检查票据内容是否正确'}}</text>
+    </view>
+  </view>
+
+  <view class="bill-preview page-content">
+    <image 
+      src="{{billImage}}" 
+      mode="widthFix" 
+      class="bill-image"
+      bindload="onImageLoad"
+      binderror="onImageError"
+      show-menu-by-longpress="{{true}}">
+    </image>
+    <view wx:if="{{!imageLoaded && !imageError}}" class="loading-hint">
+      <text>票据加载中...</text>
+    </view>
+    <view wx:if="{{imageError}}" class="error-hint">
+      <text>票据加载失败</text>
+      <text class="error-detail">请返回重新生成</text>
+    </view>
+  </view>
+
+  <view class="actions-grid page-content" wx:if="{{!isSuccessMode}}">
+    <button class="action-btn secondary" bindtap="goBack">
+      <view class="btn-icon">✏️</view>
+      <text>继续编辑</text>
+    </button>
+    <button class="action-btn" bindtap="saveToPhone">
+      <view class="btn-icon">💾</view>
+      <text>保存到相册</text>
+    </button>
+    <button class="action-btn" open-type="share">
+      <view class="btn-icon">📤</view>
+      <text>分享好友</text>
+    </button>
+    <button class="action-btn primary" bindtap="generateFinalBill">
+      <view class="btn-icon">✅</view>
+      <text>确认生成</text>
+    </button>
+  </view>
+
+  <!-- 成功模式的按钮 -->
+  <view class="success-actions page-content" wx:if="{{isSuccessMode}}">
+    <button class="success-action-btn" bindtap="saveToPhone">
+      <view class="btn-icon">💾</view>
+      <text>保存到相册</text>
+    </button>
+    <button class="success-action-btn" open-type="share">
+      <view class="btn-icon">📤</view>
+      <text>分享好友</text>
+    </button>
+  </view>
+
+  <view class="bottom-actions page-content">
+    <button class="btn-classical btn-outline" bindtap="backToMap">
+      <view class="btn-icon icon-back"></view>
+      <text>{{isSuccessMode ? '返回地图' : '返回地图'}}</text>
+    </button>
+    <button class="btn-classical btn-seal-red" bindtap="createNew">
+      <view class="btn-shine"></view>
+      <view class="btn-icon icon-task"></view>
+      <text>{{isSuccessMode ? '查看收藏' : '制作新票据'}}</text>
+    </button>
+  </view>
+</view>

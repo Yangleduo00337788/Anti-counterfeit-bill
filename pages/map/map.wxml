@@ -1,0 +1,93 @@
+<view class="map-page">
+  <!-- 清明上河图背景 -->
+  <image class="page-bg" src="/images/街景.jpg" mode="aspectFill"></image>
+  <view class="page-overlay"></view>
+  
+  <!-- 顶部状态栏 -->
+  <view class="header-bar page-content">
+    <view class="user-info">
+      <view class="avatar-wrap">
+        <view class="icon-user"></view>
+        <view class="level-badge">{{level}}</view>
+      </view>
+      <view class="user-detail">
+        <text class="user-name">{{userName}}</text>
+        <view class="exp-progress">
+          <view class="exp-bar">
+            <view class="exp-fill" style="width: {{exp}}%"></view>
+          </view>
+          <text class="exp-text">{{exp}}/100</text>
+        </view>
+      </view>
+    </view>
+    <view class="stats-row">
+      <view class="stat-badge">
+        <view class="stat-icon icon-coin"></view>
+        <text class="stat-num">{{coins}}</text>
+      </view>
+      <view class="stat-badge">
+        <view class="stat-icon icon-star"></view>
+        <text class="stat-num">{{stars}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 地图区域 -->
+  <view class="map-container page-content">
+    <!-- 街景图片 -->
+    <image class="street-view-img" src="/images/街景.jpg" mode="widthFix"></image>
+    
+    <!-- 可点击热区 -->
+    <view class="map-nodes">
+      <view 
+        wx:for="{{nodes}}" 
+        wx:key="id" 
+        class="clickable-area {{item.visited ? 'visited' : ''}}"
+        style="left: {{item.x}}%; top: {{item.y}}%; width: {{item.width}}rpx; height: {{item.height}}rpx;"
+        bindtap="onNodeTap" 
+        data-id="{{item.id}}"
+      >
+        <!-- 状态标识 -->
+        <view class="node-status" wx:if="{{!item.visited}}">
+          <view class="status-dot"></view>
+        </view>
+        <view class="node-check" wx:if="{{item.visited}}">✓</view>
+        
+        <!-- 票号名称标签 -->
+        <text class="area-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导游提示 -->
+  <view class="guide-tip page-content" wx:if="{{showGuide}}" bindtap="toggleGuide">
+    <text class="tip-text">{{guideText}}</text>
+  </view>
+
+  <!-- 节点详情弹窗 -->
+  <view class="detail-modal" wx:if="{{selectedNode}}">
+    <view class="modal-mask" bindtap="closeDetail"></view>
+    <view class="detail-card juanzhou-border">
+      <view class="detail-header">
+        <text class="detail-title">{{selectedNode.name}}</text>
+      </view>
+      <view class="detail-body">
+        <text class="detail-desc">{{selectedNode.description}}</text>
+      </view>
+      <view class="detail-footer">
+        <button class="btn-classical btn-seal-red" bindtap="markAsVisited">
+          <view class="btn-icon icon-check"></view>
+          <text>已了解</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-bar page-content">
+    <button class="btn-classical btn-seal-red btn-main" bindtap="goToQuiz">
+      <view class="btn-icon icon-scroll"></view>
+      <text>开始挑战</text>
+    </button>
+  </view>
+</view>

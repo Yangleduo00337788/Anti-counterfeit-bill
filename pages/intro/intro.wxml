@@ -1,0 +1,35 @@
+<view class="intro-page">
+  <image class="bg-image" src="{{pages[currentPage].image}}" mode="aspectFill"></image>
+  <view class="bg-overlay"></view>
+  
+  <view class="content-wrapper">
+    <!-- 页面指示器 -->
+    <view class="page-indicator">
+      <view wx:for="{{pages}}" wx:key="index" 
+        class="dot {{currentPage === index ? 'active' : ''}}">
+      </view>
+    </view>
+    
+    <!-- 内容区 -->
+    <view class="intro-content">
+      <text class="intro-title">{{pages[currentPage].title}}</text>
+      
+      <!-- 地图展示（第二页） -->
+      <view wx:if="{{pages[currentPage].showMap}}" class="mini-map">
+        <image class="map-image" src="/images/票号地图.jpg" mode="widthFix"></image>
+      </view>
+      
+      <text class="intro-text">{{pages[currentPage].content}}</text>
+    </view>
+    
+    <!-- 按钮区 -->
+    <view class="button-area">
+      <button wx:if="{{currentPage > 0}}" class="nav-btn secondary" bindtap="prevPage">上一页</button>
+      <button class="nav-btn primary" bindtap="nextPage">
+        {{currentPage < pages.length - 1 ? '下一页' : '开始体验'}}
+      </button>
+    </view>
+    
+    <text class="skip-btn" bindtap="skipIntro">跳过介绍</text>
+  </view>
+</view>

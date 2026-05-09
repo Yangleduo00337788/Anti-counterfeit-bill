@@ -1,0 +1,69 @@
+<view class="encyclopedia-page">
+  <image class="bg-image" src="/images/清明上河图.jpg" mode="aspectFill"></image>
+  <view class="bg-overlay"></view>
+  
+  <!-- 顶部导航 -->
+  <view class="section-tabs">
+    <view wx:for="{{sections}}" wx:key="id" 
+      class="tab-item {{currentSection === index ? 'active' : ''}}"
+      bindtap="switchSection" data-index="{{index}}">
+      {{item.title}}
+    </view>
+  </view>
+  
+  <!-- 内容区 -->
+  <scroll-view scroll-y class="content-area">
+    <view class="section-content">
+      <text class="section-title">{{sections[currentSection].title}}</text>
+      <text class="section-text">{{sections[currentSection].content}}</text>
+      
+      <!-- 印章列表 -->
+      <view wx:if="{{sections[currentSection].id === 'seals'}}" class="seal-list">
+        <view wx:for="{{sections[currentSection].items}}" wx:key="name" 
+          class="seal-card" bindtap="showSealDetail" data-seal="{{item}}">
+          <view class="seal-icon {{item.shape}}">
+            <text>{{item.name}}</text>
+          </view>
+          <view class="seal-info">
+            <text class="seal-name">{{item.name}}</text>
+            <text class="seal-brief">{{item.desc.substring(0, 30)}}...</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 其他防伪手段列表 -->
+      <view wx:if="{{sections[currentSection].id === 'other'}}" class="method-list">
+        <view wx:for="{{sections[currentSection].items}}" wx:key="name" class="method-item">
+          <view class="method-dot"></view>
+          <view class="method-content">
+            <text class="method-name">{{item.name}}</text>
+            <text class="method-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+  
+  <!-- 底部按钮 -->
+  <view class="footer-btn-area">
+    <button class="next-btn" bindtap="goToQuiz">
+      进入快问快答
+    </button>
+  </view>
+  
+  <!-- 印章详情弹窗 -->
+  <view wx:if="{{showSealDetail}}" class="seal-modal" bindtap="closeSealDetail">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">{{selectedSeal.name}}</text>
+        <text class="modal-close" bindtap="closeSealDetail">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="seal-preview {{selectedSeal.shape}}">
+          <text>{{selectedSeal.name}}</text>
+        </view>
+        <text class="seal-full-desc">{{selectedSeal.desc}}</text>
+      </view>
+    </view>
+  </view>
+</view>

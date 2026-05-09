@@ -1,0 +1,990 @@
+/* 全局样式 - 晋商文化主题 */
+
+/* CSS变量 */
+page {
+  --primary-brown: #8B4513;
+  --dark-brown: #5D3A1A;
+  --gold: #D4AF37;
+  --gold-light: #F5DEB3;
+  --ink: #2C1810;
+  --paper: #F5E6D3;
+  --paper-light: #FFFCF5;
+  --seal-red: #C41E3A;
+  --border-color: #A0522D;
+  
+  background-color: var(--paper);
+  font-family: "KaiTi", "STKaiti", "楷体", "SimSun", serif;
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* 清明上河图背景基础类 */
+.page-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.25;
+  filter: sepia(20%) contrast(95%);
+  pointer-events: none;
+}
+
+/* 背景遮罩 */
+.page-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    180deg, 
+    rgba(245, 230, 211, 0.7) 0%, 
+    rgba(232, 212, 184, 0.8) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 页面内容容器 */
+.page-content {
+  position: relative;
+  z-index: 10;
+}
+
+
+/* ========== 万字纹边框样式 ========== */
+.wanzi-border {
+  position: relative;
+  border: 4rpx solid var(--primary-brown);
+  background: linear-gradient(135deg, var(--paper-light) 0%, #FFF8EB 100%);
+  border-radius: 4rpx;
+}
+
+.wanzi-border::before {
+  content: '';
+  position: absolute;
+  top: 6rpx;
+  left: 6rpx;
+  right: 6rpx;
+  bottom: 6rpx;
+  border: 2rpx solid var(--border-color);
+  pointer-events: none;
+}
+
+/* 万字纹四角装饰 */
+.wanzi-border::after {
+  content: '';
+  position: absolute;
+  top: -4rpx;
+  left: -4rpx;
+  right: -4rpx;
+  bottom: -4rpx;
+  background: 
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0,0 L24,0 L24,6 L6,6 L6,24 L0,24 Z' fill='%23D4AF37'/%3E%3C/svg%3E") no-repeat top left,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M24,0 L24,24 L18,24 L18,6 L0,6 L0,0 Z' fill='%23D4AF37'/%3E%3C/svg%3E") no-repeat top right,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0,24 L0,0 L6,0 L6,18 L24,18 L24,24 Z' fill='%23D4AF37'/%3E%3C/svg%3E") no-repeat bottom left,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M24,24 L0,24 L0,18 L18,18 L18,0 L24,0 Z' fill='%23D4AF37'/%3E%3C/svg%3E") no-repeat bottom right;
+  background-size: 24rpx 24rpx;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ========== 卷草纹边框样式 ========== */
+.juancao-border {
+  position: relative;
+  border: 3rpx solid var(--primary-brown);
+  border-radius: 8rpx;
+  background: var(--paper-light);
+  overflow: hidden;
+}
+
+.juancao-border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 20rpx;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20'%3E%3Cpath d='M0,15 Q15,5 30,15 Q45,5 60,15 Q75,5 90,15 Q105,5 120,15' fill='none' stroke='%238B4513' stroke-width='2' opacity='0.4'/%3E%3C/svg%3E") repeat-x;
+  pointer-events: none;
+}
+
+.juancao-border::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 20rpx;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 20'%3E%3Cpath d='M0,5 Q15,15 30,5 Q45,15 60,5 Q75,15 90,5 Q105,15 120,5' fill='none' stroke='%238B4513' stroke-width='2' opacity='0.4'/%3E%3C/svg%3E") repeat-x;
+  pointer-events: none;
+}
+
+/* ========== 卷轴边框样式 ========== */
+.juanzhou-border {
+  position: relative;
+  background: var(--paper-light);
+  margin: 24rpx 0;
+  padding: 32rpx 24rpx;
+}
+
+.juanzhou-border::before,
+.juanzhou-border::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 20rpx;
+  background: linear-gradient(90deg, 
+    var(--dark-brown) 0%, 
+    var(--primary-brown) 15%, 
+    var(--gold) 30%,
+    var(--primary-brown) 45%,
+    var(--dark-brown) 50%,
+    var(--primary-brown) 55%,
+    var(--gold) 70%,
+    var(--primary-brown) 85%,
+    var(--dark-brown) 100%
+  );
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.2);
+}
+
+.juanzhou-border::before { 
+  top: 0; 
+  border-radius: 4rpx 4rpx 0 0;
+}
+
+.juanzhou-border::after { 
+  bottom: 0; 
+  border-radius: 0 0 4rpx 4rpx;
+}
+
+
+/* ========== 印章装饰 ========== */
+.seal-stamp {
+  position: relative;
+}
+
+.seal-stamp::after {
+  content: attr(data-seal);
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  width: 64rpx;
+  height: 64rpx;
+  border: 3rpx solid var(--seal-red);
+  border-radius: 4rpx;
+  color: var(--seal-red);
+  font-size: 24rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12deg);
+  opacity: 0.6;
+  font-family: "KaiTi", "STKaiti", serif;
+}
+
+/* ========== 古典按钮样式 ========== */
+.btn-classical {
+  position: relative;
+  background: linear-gradient(135deg, var(--primary-brown) 0%, #A0522D 100%);
+  color: #FFF;
+  border-radius: 8rpx;
+  padding: 24rpx 48rpx;
+  border: 2rpx solid var(--gold);
+  box-shadow: 
+    0 4rpx 12rpx rgba(139, 69, 19, 0.3),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.2);
+  font-family: "KaiTi", "STKaiti", serif;
+  font-weight: bold;
+  letter-spacing: 4rpx;
+  overflow: hidden;
+}
+
+.btn-classical::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  animation: btnShine 3s infinite;
+}
+
+@keyframes btnShine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.btn-seal-red {
+  background: linear-gradient(135deg, var(--seal-red) 0%, #8B0000 100%);
+  box-shadow: 0 4rpx 16rpx rgba(196, 30, 58, 0.4);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, #B8860B 100%);
+  color: var(--dark-brown);
+  box-shadow: 0 4rpx 16rpx rgba(212, 175, 55, 0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2rpx solid var(--primary-brown);
+  color: var(--primary-brown);
+  box-shadow: none;
+}
+
+/* ========== 古典标题样式 ========== */
+.title-classical {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: var(--primary-brown);
+  text-align: center;
+  position: relative;
+  padding: 16rpx 48rpx;
+  display: inline-block;
+}
+
+.title-classical::before,
+.title-classical::after {
+  content: '◆';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  font-size: 24rpx;
+}
+
+.title-classical::before { left: 0; }
+.title-classical::after { right: 0; }
+
+/* ========== 分隔线样式 ========== */
+.divider-classical {
+  height: 2rpx;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--border-color) 20%, 
+    var(--border-color) 80%, 
+    transparent 100%
+  );
+  margin: 24rpx 0;
+  position: relative;
+}
+
+.divider-classical::before {
+  content: '◇';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+  padding: 0 16rpx;
+  color: var(--gold);
+  font-size: 16rpx;
+}
+
+/* ========== SVG图标类 ========== */
+.icon-svg {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  fill: currentColor;
+  overflow: hidden;
+}
+
+/* ========== 卡片样式 ========== */
+.card-classical {
+  background: linear-gradient(135deg, var(--paper-light) 0%, #FFF8EB 100%);
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin: 16rpx 0;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+  border: 2rpx solid rgba(139, 69, 19, 0.15);
+}
+
+/* ========== 文字样式 ========== */
+.text-gold { color: var(--gold); }
+.text-brown { color: var(--primary-brown); }
+.text-seal { color: var(--seal-red); }
+.text-ink { color: var(--ink); }
+
+/* ========== 动画 ========== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10rpx); }
+}
+
+.animate-fadeIn { animation: fadeIn 0.5s ease-out; }
+.animate-pulse { animation: pulse 2s infinite; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+/* ========== 纯CSS图标系统 ========== */
+/* 基础图标容器 */
+.css-icon {
+  display: inline-block;
+  position: relative;
+}
+
+/* 金币图标 - 古代铜钱样式 */
+.icon-coin {
+  width: 28rpx;
+  height: 28rpx;
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 50%, #D4AF37 100%);
+  border-radius: 50%;
+  border: 2rpx solid #8B6914;
+  position: relative;
+  box-shadow: inset 0 2rpx 4rpx rgba(255,255,255,0.3), 0 2rpx 4rpx rgba(0,0,0,0.2);
+}
+.icon-coin::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8rpx;
+  height: 8rpx;
+  background: var(--dark-brown, #5D3A1A);
+  border-radius: 1rpx;
+}
+
+/* 星星图标 */
+.icon-star {
+  width: 28rpx;
+  height: 28rpx;
+  position: relative;
+}
+.icon-star::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 14rpx solid transparent;
+  border-right: 14rpx solid transparent;
+  border-bottom: 20rpx solid #D4AF37;
+}
+.icon-star::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 14rpx solid transparent;
+  border-right: 14rpx solid transparent;
+  border-top: 20rpx solid #D4AF37;
+}
+
+/* 用户/掌柜图标 */
+.icon-user {
+  width: 48rpx;
+  height: 48rpx;
+  position: relative;
+}
+.icon-user::before {
+  content: '';
+  position: absolute;
+  top: 4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20rpx;
+  height: 20rpx;
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  border-radius: 50%;
+  border: 2rpx solid #8B6914;
+}
+.icon-user::after {
+  content: '';
+  position: absolute;
+  bottom: 4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32rpx;
+  height: 18rpx;
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  border-radius: 16rpx 16rpx 4rpx 4rpx;
+  border: 2rpx solid #8B6914;
+}
+
+/* 票号/银行图标 - 古建筑样式 */
+.icon-bank {
+  width: 48rpx;
+  height: 48rpx;
+  position: relative;
+}
+.icon-bank::before {
+  content: '';
+  position: absolute;
+  top: 4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 24rpx solid transparent;
+  border-right: 24rpx solid transparent;
+  border-bottom: 14rpx solid var(--primary-brown, #8B4513);
+}
+.icon-bank::after {
+  content: '';
+  position: absolute;
+  bottom: 4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 26rpx;
+  background: linear-gradient(90deg, 
+    var(--primary-brown, #8B4513) 0%, 
+    var(--primary-brown, #8B4513) 20%,
+    var(--paper-light, #FFFCF5) 20%,
+    var(--paper-light, #FFFCF5) 40%,
+    var(--primary-brown, #8B4513) 40%,
+    var(--primary-brown, #8B4513) 60%,
+    var(--paper-light, #FFFCF5) 60%,
+    var(--paper-light, #FFFCF5) 80%,
+    var(--primary-brown, #8B4513) 80%
+  );
+  border: 2rpx solid var(--dark-brown, #5D3A1A);
+}
+
+/* 卷轴图标 */
+.icon-scroll {
+  width: 36rpx;
+  height: 36rpx;
+  position: relative;
+  background: linear-gradient(180deg, 
+    var(--gold, #D4AF37) 0%, 
+    var(--gold, #D4AF37) 15%,
+    var(--paper-light, #FFFCF5) 15%,
+    var(--paper-light, #FFFCF5) 85%,
+    var(--gold, #D4AF37) 85%
+  );
+  border-radius: 4rpx;
+  border: 2rpx solid var(--primary-brown, #8B4513);
+}
+.icon-scroll::before,
+.icon-scroll::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 2rpx;
+  background: var(--border-color, #A0522D);
+}
+.icon-scroll::before { top: 35%; }
+.icon-scroll::after { top: 55%; }
+
+/* 印章图标 */
+.icon-seal {
+  width: 36rpx;
+  height: 36rpx;
+  border: 3rpx solid var(--seal-red, #C41E3A);
+  border-radius: 4rpx;
+  position: relative;
+  background: rgba(196, 30, 58, 0.1);
+}
+.icon-seal::before {
+  content: '印';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 18rpx;
+  color: var(--seal-red, #C41E3A);
+  font-weight: bold;
+  font-family: "KaiTi", "STKaiti", serif;
+}
+
+/* 奖杯图标 */
+.icon-trophy {
+  width: 36rpx;
+  height: 36rpx;
+  position: relative;
+}
+.icon-trophy::before {
+  content: '';
+  position: absolute;
+  top: 4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24rpx;
+  height: 20rpx;
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  border-radius: 4rpx 4rpx 12rpx 12rpx;
+  border: 2rpx solid #8B6914;
+}
+.icon-trophy::after {
+  content: '';
+  position: absolute;
+  bottom: 2rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16rpx;
+  height: 8rpx;
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  border-radius: 2rpx;
+  border: 1rpx solid #8B6914;
+}
+
+/* 勾选图标 */
+.icon-check {
+  width: 28rpx;
+  height: 28rpx;
+  position: relative;
+}
+.icon-check::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 30%;
+  width: 8rpx;
+  height: 14rpx;
+  border: solid #FFF;
+  border-width: 0 3rpx 3rpx 0;
+  transform: rotate(45deg) translate(-50%, -50%);
+}
+
+/* 导游/向导图标 */
+.icon-guide {
+  width: 64rpx;
+  height: 64rpx;
+  position: relative;
+  background: linear-gradient(135deg, var(--paper-light, #FFFCF5) 0%, var(--paper, #F5E6D3) 100%);
+  border-radius: 50%;
+  border: 3rpx solid var(--primary-brown, #8B4513);
+}
+.icon-guide::before {
+  content: '';
+  position: absolute;
+  top: 12rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24rpx;
+  height: 24rpx;
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  border-radius: 50%;
+}
+.icon-guide::after {
+  content: '';
+  position: absolute;
+  bottom: 8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36rpx;
+  height: 16rpx;
+  background: var(--primary-brown, #8B4513);
+  border-radius: 18rpx 18rpx 4rpx 4rpx;
+}
+
+/* 问号图标 */
+.icon-question {
+  width: 32rpx;
+  height: 32rpx;
+  background: var(--primary-brown, #8B4513);
+  border-radius: 50%;
+  position: relative;
+}
+.icon-question::before {
+  content: '?';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 22rpx;
+  color: #FFF;
+  font-weight: bold;
+}
+
+/* 任务/目标图标 */
+.icon-task {
+  width: 36rpx;
+  height: 36rpx;
+  border: 3rpx solid var(--primary-brown, #8B4513);
+  border-radius: 50%;
+  position: relative;
+}
+.icon-task::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 16rpx;
+  height: 16rpx;
+  background: var(--seal-red, #C41E3A);
+  border-radius: 50%;
+}
+.icon-task::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6rpx;
+  height: 6rpx;
+  background: var(--gold, #D4AF37);
+  border-radius: 50%;
+}
+
+/* 博物馆图标 */
+.icon-museum {
+  width: 40rpx;
+  height: 40rpx;
+  position: relative;
+}
+.icon-museum::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 20rpx solid transparent;
+  border-right: 20rpx solid transparent;
+  border-bottom: 12rpx solid var(--primary-brown, #8B4513);
+}
+.icon-museum::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36rpx;
+  height: 24rpx;
+  background: 
+    linear-gradient(90deg, 
+      var(--primary-brown, #8B4513) 15%, 
+      transparent 15%, transparent 35%,
+      var(--primary-brown, #8B4513) 35%, var(--primary-brown, #8B4513) 65%,
+      transparent 65%, transparent 85%,
+      var(--primary-brown, #8B4513) 85%
+    );
+  border-bottom: 4rpx solid var(--primary-brown, #8B4513);
+}
+
+/* 刷新图标 */
+.icon-refresh {
+  width: 28rpx;
+  height: 28rpx;
+  border: 3rpx solid var(--primary-brown, #8B4513);
+  border-radius: 50%;
+  border-top-color: transparent;
+  position: relative;
+}
+.icon-refresh::before {
+  content: '';
+  position: absolute;
+  top: -2rpx;
+  right: 2rpx;
+  width: 0;
+  height: 0;
+  border-left: 6rpx solid transparent;
+  border-right: 6rpx solid transparent;
+  border-bottom: 8rpx solid var(--primary-brown, #8B4513);
+  transform: rotate(45deg);
+}
+
+/* 保存图标 */
+.icon-save {
+  width: 32rpx;
+  height: 32rpx;
+  background: var(--primary-brown, #8B4513);
+  border-radius: 4rpx;
+  position: relative;
+}
+.icon-save::before {
+  content: '';
+  position: absolute;
+  top: 4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16rpx;
+  height: 10rpx;
+  background: var(--paper-light, #FFFCF5);
+  border-radius: 2rpx;
+}
+.icon-save::after {
+  content: '';
+  position: absolute;
+  bottom: 6rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10rpx;
+  height: 10rpx;
+  background: var(--paper-light, #FFFCF5);
+  border-radius: 50%;
+}
+
+/* 分享图标 */
+.icon-share {
+  width: 32rpx;
+  height: 32rpx;
+  position: relative;
+}
+.icon-share::before {
+  content: '';
+  position: absolute;
+  top: 8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12rpx;
+  height: 12rpx;
+  background: var(--primary-brown, #8B4513);
+  border-radius: 50%;
+}
+.icon-share::after {
+  content: '';
+  position: absolute;
+  bottom: 4rpx;
+  left: 4rpx;
+  width: 24rpx;
+  height: 2rpx;
+  background: var(--primary-brown, #8B4513);
+  transform: rotate(-30deg);
+  box-shadow: 0 8rpx 0 var(--primary-brown, #8B4513);
+}
+
+/* 打印图标 */
+.icon-print {
+  width: 32rpx;
+  height: 32rpx;
+  background: var(--primary-brown, #8B4513);
+  border-radius: 4rpx;
+  position: relative;
+}
+.icon-print::before {
+  content: '';
+  position: absolute;
+  top: -4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20rpx;
+  height: 8rpx;
+  background: var(--paper-light, #FFFCF5);
+  border: 1rpx solid var(--border-color, #A0522D);
+}
+.icon-print::after {
+  content: '';
+  position: absolute;
+  bottom: -4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18rpx;
+  height: 10rpx;
+  background: var(--paper-light, #FFFCF5);
+  border: 1rpx solid var(--border-color, #A0522D);
+}
+
+/* 相机/扫描图标 */
+.icon-camera {
+  width: 36rpx;
+  height: 28rpx;
+  background: var(--primary-brown, #8B4513);
+  border-radius: 4rpx;
+  position: relative;
+}
+.icon-camera::before {
+  content: '';
+  position: absolute;
+  top: -6rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12rpx;
+  height: 6rpx;
+  background: var(--primary-brown, #8B4513);
+  border-radius: 2rpx 2rpx 0 0;
+}
+.icon-camera::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14rpx;
+  height: 14rpx;
+  background: var(--paper-light, #FFFCF5);
+  border-radius: 50%;
+  border: 2rpx solid var(--gold, #D4AF37);
+}
+
+/* 返回箭头图标 */
+.icon-back {
+  width: 24rpx;
+  height: 24rpx;
+  position: relative;
+}
+.icon-back::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-30%, -50%) rotate(-45deg);
+  width: 12rpx;
+  height: 12rpx;
+  border-left: 3rpx solid currentColor;
+  border-bottom: 3rpx solid currentColor;
+}
+
+/* 前进箭头图标 */
+.icon-next {
+  width: 24rpx;
+  height: 24rpx;
+  position: relative;
+}
+.icon-next::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-70%, -50%) rotate(45deg);
+  width: 12rpx;
+  height: 12rpx;
+  border-right: 3rpx solid currentColor;
+  border-top: 3rpx solid currentColor;
+}
+
+/* 眼睛/预览图标 */
+.icon-eye {
+  width: 32rpx;
+  height: 20rpx;
+  position: relative;
+  border: 3rpx solid var(--primary-brown, #8B4513);
+  border-radius: 50%;
+}
+.icon-eye::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10rpx;
+  height: 10rpx;
+  background: var(--primary-brown, #8B4513);
+  border-radius: 50%;
+}
+
+/* 闪光/生成图标 */
+.icon-sparkle {
+  width: 28rpx;
+  height: 28rpx;
+  position: relative;
+}
+.icon-sparkle::before,
+.icon-sparkle::after {
+  content: '';
+  position: absolute;
+  background: var(--gold, #D4AF37);
+}
+.icon-sparkle::before {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4rpx;
+  height: 100%;
+}
+.icon-sparkle::after {
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 4rpx;
+}
+
+/* 火焰/经验图标 */
+.icon-fire {
+  width: 24rpx;
+  height: 28rpx;
+  position: relative;
+}
+.icon-fire::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20rpx;
+  height: 24rpx;
+  background: linear-gradient(0deg, #FF6B35 0%, #F7931E 50%, #FFD700 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+.icon-fire::after {
+  content: '';
+  position: absolute;
+  bottom: 2rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10rpx;
+  height: 14rpx;
+  background: linear-gradient(0deg, #FFD700 0%, #FFF 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+/* 计时器图标 */
+.icon-timer {
+  width: 28rpx;
+  height: 28rpx;
+  border: 3rpx solid var(--primary-brown, #8B4513);
+  border-radius: 50%;
+  position: relative;
+}
+.icon-timer::before {
+  content: '';
+  position: absolute;
+  top: 4rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2rpx;
+  height: 10rpx;
+  background: var(--primary-brown, #8B4513);
+}
+.icon-timer::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8rpx;
+  height: 2rpx;
+  background: var(--seal-red, #C41E3A);
+  transform-origin: left center;
+  transform: rotate(45deg);
+}
+
+/* 书籍/百科图标 */
+.icon-book {
+  width: 28rpx;
+  height: 32rpx;
+  background: linear-gradient(135deg, var(--primary-brown, #8B4513) 0%, #A0522D 100%);
+  border-radius: 2rpx;
+  position: relative;
+  box-shadow: 2rpx 2rpx 4rpx rgba(0,0,0,0.2);
+}
+.icon-book::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 18rpx;
+  height: 2rpx;
+  background: var(--gold, #D4AF37);
+  box-shadow: 0 -6rpx 0 var(--gold), 0 6rpx 0 var(--gold);
+}

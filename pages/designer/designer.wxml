@@ -1,0 +1,440 @@
+<view class="page-wrapper">
+  <!-- 背景图 -->
+  <image class="bg-image" src="/images/清明上河图.jpg" mode="aspectFill"></image>
+  <view class="bg-overlay"></view>
+  
+  <!-- 顶部进度指示器 -->
+  <view class="progress-indicator">
+    <view class="progress-step {{currentTab >= 0 ? 'active' : ''}}" bindtap="switchTab" data-id="{{0}}">
+      <view class="step-circle">
+        <text class="step-icon">票</text>
+      </view>
+      <text class="step-label">票样</text>
+    </view>
+    <view class="progress-line {{currentTab >= 1 ? 'active' : ''}}"></view>
+    <view class="progress-step {{currentTab >= 1 ? 'active' : ''}}" bindtap="switchTab" data-id="{{1}}">
+      <view class="step-circle">
+        <text class="step-icon">贰</text>
+      </view>
+      <text class="step-label">票面</text>
+    </view>
+    <view class="progress-line {{currentTab >= 2 ? 'active' : ''}}"></view>
+    <view class="progress-step {{currentTab >= 2 ? 'active' : ''}}" bindtap="switchTab" data-id="{{2}}">
+      <view class="step-circle">
+        <text class="step-icon">叁</text>
+      </view>
+      <text class="step-label">内容</text>
+    </view>
+    <view class="progress-line {{currentTab >= 3 ? 'active' : ''}}"></view>
+    <view class="progress-step {{currentTab >= 3 ? 'active' : ''}}" bindtap="switchTab" data-id="{{3}}">
+      <view class="step-circle">
+        <text class="step-icon">肆</text>
+      </view>
+      <text class="step-label">印章</text>
+    </view>
+  </view>
+  
+
+
+  <!-- 选项卡栏 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-id="{{0}}">票样</view>
+    <view class="tab-item {{currentTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-id="{{1}}">票面</view>
+    <view class="tab-item {{currentTab === 2 ? 'active' : ''}}" bindtap="switchTab" data-id="{{2}}">内容</view>
+    <view class="tab-item {{currentTab === 3 ? 'active' : ''}}" bindtap="switchTab" data-id="{{3}}">印章</view>
+  </view>
+
+  <!-- 编辑内容区域 -->
+  <view class="edit-content-area">
+    <!-- 预览图片显示区域 -->
+    <view wx:if="{{showPreview}}" class="preview-overlay" bindtap="closePreview">
+      <view class="preview-modal" catchtap="stopPropagation">
+        <view class="preview-header">
+          <text class="preview-title">票据预览</text>
+          <text class="preview-close" bindtap="closePreview">✕</text>
+        </view>
+        <view class="preview-image-container">
+          <image src="{{previewImage}}" mode="widthFix" class="preview-image" show-menu-by-longpress="{{true}}"></image>
+        </view>
+        <view class="preview-actions">
+          <button class="preview-action-btn" bindtap="savePreviewToPhone">保存到相册</button>
+          <button class="preview-action-btn primary" bindtap="closePreview">继续编辑</button>
+        </view>
+      </view>
+    </view>
+    
+    <scroll-view scroll-y class="content-scroll" bindscroll="onScroll" bindscrolltoupper="onScrollEnd" bindscrolltolower="onScrollEnd">
+      <!-- 票样选择 -->
+      <view wx:if="{{currentTab === 0}}" class="content-panel">
+        <view class="panel-header">
+          <text class="header-icon">◆</text>
+          <text class="header-title">选择票号</text>
+        </view>
+        <view class="house-options">
+          <view wx:for="{{ticketHouses}}" wx:key="index" 
+            class="house-option {{design.ticketHouseIndex === index ? 'selected' : ''}}" 
+            bindtap="selectTicketHouse" 
+            data-index="{{index}}">
+            {{item}}
+          </view>
+        </view>
+        
+        <view class="panel-header">
+          <text class="header-icon">◆</text>
+          <text class="header-title">票据旧化程度</text>
+        </view>
+        <view class="aging-control">
+          <view class="aging-preview" style="opacity: {{1 - design.agingLevel * 0.03}}">
+            <view class="aging-sample"></view>
+          </view>
+          <view class="aging-slider-wrapper">
+            <text class="aging-label">崭新</text>
+            <slider class="aging-slider" min="0" max="10" step="1" value="{{design.agingLevel}}" bindchange="onAgingChange" activeColor="#8B4513" backgroundColor="#F5E6D3" block-size="20" />
+            <text class="aging-label">陈旧</text>
+          </view>
+          <view class="aging-value">旧化度: {{design.agingLevel}}/10</view>
+        </view>
+      </view>
+
+      <!-- 票面设计 -->
+      <view wx:if="{{currentTab === 1}}" class="content-panel">
+        <view class="panel-header">
+          <text class="header-icon">◆</text>
+          <text class="header-title">票据横幅</text>
+        </view>
+        <view class="banner-options">
+          <view class="banner-option {{design.bannerText === '汇通天下' ? 'selected' : ''}}" bindtap="selectBanner" data-text="汇通天下">
+            汇通天下
+          </view>
+          <view class="banner-option {{design.bannerText === '货通四海' ? 'selected' : ''}}" bindtap="selectBanner" data-text="货通四海">
+            货通四海
+          </view>
+          <view class="banner-option {{design.bannerText === '信义为本' ? 'selected' : ''}}" bindtap="selectBanner" data-text="信义为本">
+            信义为本
+          </view>
+          <view class="banner-option {{design.bannerText === '诚信经商' ? 'selected' : ''}}" bindtap="selectBanner" data-text="诚信经商">
+            诚信经商
+          </view>
+        </view>
+        
+        <view class="panel-header">
+          <text class="header-icon">◆</text>
+          <text class="header-title">边框纹样</text>
+        </view>
+        <view class="pattern-options">
+          <view class="pattern-option {{design.patternType === 'wanzi' ? 'selected' : ''}}" bindtap="selectPattern" data-id="wanzi">
+            <view class="pattern-box wanzi"></view>
+            <text class="option-text">回纹</text>
+          </view>
+          <view class="pattern-option {{design.patternType === 'juancao' ? 'selected' : ''}}" bindtap="selectPattern" data-id="juancao">
+            <view class="pattern-box juancao"></view>
+            <text class="option-text">云纹</text>
+          </view>
+          <view class="pattern-option {{design.patternType === 'leiwen' ? 'selected' : ''}}" bindtap="selectPattern" data-id="leiwen">
+            <view class="pattern-box leiwen"></view>
+            <text class="option-text">龙纹</text>
+          </view>
+          <view class="pattern-option {{design.patternType === 'diy' ? 'selected' : ''}}" bindtap="openDiyBorderModal">
+            <view class="pattern-box diy"></view>
+            <text class="option-text">DIY绘制</text>
+          </view>
+        </view>
+        
+        <view class="panel-header">
+          <text class="header-icon">◆</text>
+          <text class="header-title">纸张底色</text>
+        </view>
+        <view class="paper-options">
+          <view class="paper-option {{design.paperType === 'aged' ? 'selected' : ''}}" bindtap="selectPaper" data-id="aged">
+            <view class="paper-box aged"></view>
+            <text class="option-text">古旧宣纸</text>
+          </view>
+          <view class="paper-option {{design.paperType === 'yellow' ? 'selected' : ''}}" bindtap="selectPaper" data-id="yellow">
+            <view class="paper-box yellow"></view>
+            <text class="option-text">黄麻纸</text>
+          </view>
+          <view class="paper-option {{design.paperType === 'white' ? 'selected' : ''}}" bindtap="selectPaper" data-id="white">
+            <view class="paper-box white"></view>
+            <text class="option-text">白宣纸</text>
+          </view>
+          <view class="paper-option {{design.paperType === 'red' ? 'selected' : ''}}" bindtap="selectPaper" data-id="red">
+            <view class="paper-box red"></view>
+            <text class="option-text">朱砂纸</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 内容填写 -->
+      <view wx:if="{{currentTab === 2}}" class="content-panel">
+        <view class="panel-header">
+          <text class="header-icon">◆</text>
+          <text class="header-title">票据信息</text>
+        </view>
+        
+        <!-- 显示任务信息（只读） -->
+        <view wx:if="{{task}}" class="task-info-display">
+          <view class="info-row">
+            <text class="info-label">票据类型</text>
+            <text class="info-value">{{task.type}}</text>
+          </view>
+          <view class="info-row" wx:if="{{task.from}}">
+            <text class="info-label">付款方</text>
+            <text class="info-value">{{task.from}}</text>
+          </view>
+          <view class="info-row" wx:if="{{task.to}}">
+            <text class="info-label">收款方</text>
+            <text class="info-value">{{task.to}}</text>
+          </view>
+          <view class="info-row" wx:if="{{task.location}}">
+            <text class="info-label">汇路</text>
+            <text class="info-value">{{task.location}}</text>
+          </view>
+          <view class="info-row" wx:if="{{task.goods}}">
+            <text class="info-label">货物</text>
+            <text class="info-value">{{task.goods}} {{task.quantity}}</text>
+          </view>
+        </view>
+        
+        <!-- 用户可编辑的内容 -->
+        <view class="panel-header">
+          <text class="header-icon">◆</text>
+          <text class="header-title">票据金额</text>
+        </view>
+        <view class="amount-section">
+          <view class="amount-display">{{design.amount}}两</view>
+          <view class="amount-btn-row">
+            <view class="amount-btn" bindtap="changeAmount" data-delta="{{-100}}">-100</view>
+            <view class="amount-btn" bindtap="changeAmount" data-delta="{{100}}">+100</view>
+          </view>
+          <view class="amount-input-group">
+            <text class="input-label">自定义金额</text>
+            <input class="amount-input" type="number" placeholder="输入金额" value="{{design.amount}}" bindinput="onAmountInput" />
+          </view>
+          <view class="amount-chinese-box">
+            <text class="chinese-label">大写金额</text>
+            <text class="chinese-value">{{design.amountDisplay}}</text>
+          </view>
+        </view>
+        
+        <!-- 日期设置 -->
+        <view class="panel-header">
+          <text class="header-icon">◆</text>
+          <text class="header-title">开票日期</text>
+        </view>
+        <view class="date-section">
+          <view class="date-picker-group">
+            <picker mode="selector" range="{{yearOptions}}" range-key="display" value="{{design.yearIndex}}" bindchange="onYearChange">
+              <view class="date-picker">
+                <text class="date-label">年份</text>
+                <text class="date-value">{{yearOptions[design.yearIndex].display || '请选择'}}</text>
+              </view>
+            </picker>
+            <picker mode="selector" range="{{monthOptions}}" value="{{design.monthIndex}}" bindchange="onMonthChange">
+              <view class="date-picker">
+                <text class="date-label">月份</text>
+                <text class="date-value">{{monthOptions[design.monthIndex] || '请选择'}}</text>
+              </view>
+            </picker>
+            <picker mode="selector" range="{{dayOptions}}" value="{{design.dayIndex}}" bindchange="onDayChange">
+              <view class="date-picker">
+                <text class="date-label">日期</text>
+                <text class="date-value">{{dayOptions[design.dayIndex] || '请选择'}}</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+        
+        <!-- 暗记 -->
+        <view class="input-group">
+          <text class="input-label">防伪暗记</text>
+          <input class="input-field" placeholder="如：天字第一号" value="{{design.secretMark}}" bindinput="onSecretMarkInput" maxlength="20" />
+        </view>
+        
+        <!-- 票据编号 -->
+        <view class="input-group">
+          <text class="input-label">票据编号</text>
+          <input class="input-field" placeholder="如：甲字第001号" value="{{design.billNumber}}" bindinput="onBillNumberInput" maxlength="20" />
+        </view>
+        
+        <!-- 备注信息 -->
+        <view class="input-group">
+          <text class="input-label">备注信息</text>
+          <textarea class="textarea-field" placeholder="{{task.tips || '如：此票凭印鉴取款，如有涂改作废'}}" value="{{design.remark}}" bindinput="onRemarkInput" maxlength="100"></textarea>
+        </view>
+        
+        <!-- 签名 -->
+        <view class="input-group">
+          <text class="input-label">经手人签名</text>
+          <input class="input-field" placeholder="如：掌柜李大全" value="{{design.signature}}" bindinput="onSignatureInput" />
+        </view>
+        
+        <view class="code-section">
+          <view class="code-header">
+            <text class="code-label">金额暗码</text>
+            <text class="code-switch" bindtap="toggleAmountCodeSystem">
+              {{useAmountCode1 ? '趙氏連城壁' : '生客多察看'}} ⇄
+            </text>
+          </view>
+          <view class="code-display">{{selectedAmountCode}}</view>
+          <view class="code-hint">{{useAmountCode1 ? '趙氏連城壁，由來天下傳' : '生客多察看，斟酌而後行'}}</view>
+        </view>
+      </view>
+
+      <!-- 印章绘制 -->
+      <view wx:if="{{currentTab === 3}}" class="content-panel">
+        <view class="panel-header">
+          <text class="header-icon">◆</text>
+          <text class="header-title">选择印章类型</text>
+        </view>
+        <view class="seal-types">
+          <view wx:for="{{sealTypes}}" wx:key="id" 
+            class="seal-type {{currentSealType === item.id ? 'selected' : ''}}" 
+            bindtap="switchSealType" 
+            data-type="{{item.id}}">
+            {{item.name}}
+          </view>
+        </view>
+        
+        <view class="panel-header">
+          <text class="header-icon">◆</text>
+          <text class="header-title">印章介绍</text>
+        </view>
+        <view class="seal-description">
+          <text class="description-text">{{sealTypes[currentSealIndex].desc}}</text>
+        </view>
+        
+        <!-- 系统内置印章样式 -->
+        <view class="panel-header">
+          <text class="header-icon">◆</text>
+          <text class="header-title">选择印章样式</text>
+        </view>
+        <view class="preset-seals">
+          <view wx:for="{{currentSealPresets}}" wx:key="id" 
+            class="preset-seal {{selectedPresetSeal === item.id ? 'selected' : ''}}"
+            bindtap="selectPresetSeal" 
+            data-id="{{item.id}}">
+            <view class="seal-preview {{item.shape}}">
+              <text class="seal-text">{{item.text}}</text>
+            </view>
+            <text class="seal-name">{{item.name}}</text>
+          </view>
+        </view>
+        
+        <view class="panel-header">
+          <text class="header-icon">◆</text>
+          <text class="header-title">自定义绘制</text>
+        </view>
+        
+        <view class="custom-seal-entry" bindtap="openCustomSealModal">
+          <view class="entry-icon">✎</view>
+          <view class="entry-content">
+            <text class="entry-title">自定义印章</text>
+            <text class="entry-desc">点击进入画布绘制专属印章</text>
+          </view>
+          <text class="entry-arrow">›</text>
+        </view>
+      </view>
+    </scroll-view>
+    
+    <!-- 底部操作按钮 -->
+    <view class="bottom-actions {{scrolling ? 'hidden' : ''}}">
+      <button class="action-btn preview-btn" bindtap="previewBill">
+        <text class="btn-text">预览票据</text>
+        <text class="btn-hint">查看效果</text>
+      </button>
+      <button class="action-btn generate-btn" bindtap="generateBill">
+        <text class="btn-text">生成票据</text>
+        <text class="btn-hint">保存作品</text>
+      </button>
+    </view>
+  </view>
+  
+  <!-- DIY边框绘制弹窗 -->
+  <view class="diy-modal" wx:if="{{showDiyModal}}">
+    <view class="diy-modal-header">
+      <text class="diy-modal-title">绘制票据边框</text>
+      <text class="diy-modal-close" bindtap="closeDiyModal">×</text>
+    </view>
+    
+    <view class="diy-modal-body">
+      <view class="diy-bill-wrapper">
+        <canvas 
+          canvas-id="diyBorderCanvas" 
+          class="diy-bill-canvas" 
+          disable-scroll="true"
+          bindtouchstart="onDiyBorderTouchStart" 
+          bindtouchmove="onDiyBorderTouchMove" 
+          bindtouchend="onDiyBorderTouchEnd"
+          bindtouchcancel="onDiyBorderTouchEnd">
+        </canvas>
+      </view>
+      
+      <view class="diy-hint">在票据四周绘制边框图案</view>
+      
+      <view class="diy-brush-row">
+        <text class="diy-brush-label">粗细</text>
+        <slider class="diy-slider" min="1" max="8" value="{{diyBrushSize}}" bindchange="onDiyBrushSizeChange" activeColor="#8B4513"/>
+      </view>
+      <view class="diy-color-row">
+        <text class="diy-brush-label">颜色</text>
+        <view class="diy-color-list">
+          <view class="diy-color-item {{diyBrushColor === '#8B4513' ? 'selected' : ''}}" style="background:#8B4513" bindtap="selectDiyColor" data-color="#8B4513"></view>
+          <view class="diy-color-item {{diyBrushColor === '#4A3520' ? 'selected' : ''}}" style="background:#4A3520" bindtap="selectDiyColor" data-color="#4A3520"></view>
+          <view class="diy-color-item {{diyBrushColor === '#C41E3A' ? 'selected' : ''}}" style="background:#C41E3A" bindtap="selectDiyColor" data-color="#C41E3A"></view>
+          <view class="diy-color-item {{diyBrushColor === '#D4AF37' ? 'selected' : ''}}" style="background:#D4AF37" bindtap="selectDiyColor" data-color="#D4AF37"></view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="diy-modal-footer">
+      <view class="diy-modal-btn" bindtap="clearDiyBorder">清除</view>
+      <view class="diy-modal-btn primary" bindtap="saveDiyBorder">完成</view>
+    </view>
+  </view>
+  
+  <!-- 自定义印章绘制弹窗 -->
+  <view class="diy-modal" wx:if="{{showCustomSealModal}}">
+    <view class="diy-modal-header">
+      <text class="diy-modal-title">绘制自定义印章</text>
+      <text class="diy-modal-close" bindtap="closeCustomSealModal">×</text>
+    </view>
+    
+    <view class="diy-modal-body">
+      <view class="seal-canvas-wrapper">
+        <canvas 
+          canvas-id="customSealCanvas" 
+          class="custom-seal-canvas" 
+          disable-scroll="{{true}}"
+          bindtouchstart="onCustomSealTouchStart" 
+          bindtouchmove="onCustomSealTouchMove" 
+          bindtouchend="onCustomSealTouchEnd"
+          bindtouchcancel="onCustomSealTouchEnd">
+        </canvas>
+      </view>
+      
+      <view class="diy-hint">在画布上绘制印章图案</view>
+      
+      <view class="diy-brush-row">
+        <text class="diy-brush-label">粗细</text>
+        <slider class="diy-slider" min="1" max="8" value="{{customSealBrushSize}}" bindchange="onCustomSealBrushSizeChange" activeColor="#C41E3A"/>
+      </view>
+      <view class="diy-color-row">
+        <text class="diy-brush-label">颜色</text>
+        <view class="diy-color-list">
+          <view class="diy-color-item {{customSealBrushColor === '#C41E3A' ? 'selected' : ''}}" style="background:#C41E3A" bindtap="selectCustomSealColor" data-color="#C41E3A"></view>
+          <view class="diy-color-item {{customSealBrushColor === '#8B0000' ? 'selected' : ''}}" style="background:#8B0000" bindtap="selectCustomSealColor" data-color="#8B0000"></view>
+          <view class="diy-color-item {{customSealBrushColor === '#B22222' ? 'selected' : ''}}" style="background:#B22222" bindtap="selectCustomSealColor" data-color="#B22222"></view>
+          <view class="diy-color-item {{customSealBrushColor === '#FFF' ? 'selected' : ''}}" style="background:#FFF; border: 2rpx solid #DDD" bindtap="selectCustomSealColor" data-color="#FFF"></view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="diy-modal-footer">
+      <view class="diy-modal-btn" bindtap="clearCustomSealCanvas">清除</view>
+      <view class="diy-modal-btn primary" bindtap="saveCustomSealCanvas">完成</view>
+    </view>
+  </view>
+  
+  <!-- 隐藏的Canvas，用于生成最终票据图片 -->
+  <canvas canvas-id="billOutputCanvas" style="width: {{outputCanvasWidth}}px; height: {{outputCanvasHeight}}px; position: fixed; left: -9999px; top: 0;" width="{{outputCanvasWidth}}" height="{{outputCanvasHeight}}"></canvas>
+</view>

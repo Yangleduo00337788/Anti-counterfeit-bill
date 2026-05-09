@@ -1,0 +1,134 @@
+/* 古典边框组件 */
+.classical-border {
+  position: relative;
+  padding: 24rpx;
+  background: linear-gradient(135deg, #FFFCF5 0%, #FFF8EB 100%);
+  border-radius: 8rpx;
+}
+
+/* 万字纹边框 */
+.border-wanzi {
+  border: 4rpx solid #6B1C23;
+}
+
+.border-wanzi::before {
+  content: '';
+  position: absolute;
+  top: 8rpx;
+  left: 8rpx;
+  right: 8rpx;
+  bottom: 8rpx;
+  border: 2rpx solid #8C2A2E;
+  pointer-events: none;
+}
+
+/* 卷草纹边框 */
+.border-juancao {
+  border: 3rpx solid #8B4513;
+  background: 
+    linear-gradient(135deg, #FFFCF5 0%, #FFF8EB 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'%3E%3Cpath d='M0,10 Q25,0 50,10 T100,10' fill='none' stroke='%238B4513' stroke-width='1' opacity='0.2'/%3E%3C/svg%3E") repeat-x top,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'%3E%3Cpath d='M0,10 Q25,20 50,10 T100,10' fill='none' stroke='%238B4513' stroke-width='1' opacity='0.2'/%3E%3C/svg%3E") repeat-x bottom;
+}
+
+/* 卷轴边框 */
+.border-juanzhou {
+  border: none;
+  padding-top: 40rpx;
+  padding-bottom: 40rpx;
+}
+
+.border-juanzhou::before,
+.border-juanzhou::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 24rpx;
+  background: linear-gradient(90deg, 
+    #5D3A1A 0%, 
+    #8B4513 10%, 
+    #D4AF37 20%,
+    #8B4513 30%,
+    #5D3A1A 40%,
+    #8B4513 50%,
+    #D4AF37 60%,
+    #8B4513 70%,
+    #5D3A1A 80%,
+    #8B4513 90%,
+    #5D3A1A 100%
+  );
+  border-radius: 4rpx;
+}
+
+.border-juanzhou::before { top: 0; }
+.border-juanzhou::after { bottom: 0; }
+
+/* 四角装饰 */
+.corner {
+  position: absolute;
+  width: 32rpx;
+  height: 32rpx;
+  z-index: 2;
+}
+
+.border-wanzi .corner,
+.border-juancao .corner {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M0,0 L20,0 L20,4 L4,4 L4,20 L0,20 Z' fill='%23D4AF37'/%3E%3Cpath d='M6,6 L20,6 L20,10 L10,10 L10,20 L6,20 Z' fill='%238B4513' opacity='0.5'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+.corner-tl { top: -2rpx; left: -2rpx; }
+.corner-tr { top: -2rpx; right: -2rpx; transform: rotate(90deg); }
+.corner-bl { bottom: -2rpx; left: -2rpx; transform: rotate(-90deg); }
+.corner-br { bottom: -2rpx; right: -2rpx; transform: rotate(180deg); }
+
+/* 边框纹样 */
+.border-pattern {
+  position: absolute;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8'%3E%3Cpath d='M0,4 L10,4 L15,0 L20,4 L25,0 L30,4 L40,4' fill='none' stroke='%23D4AF37' stroke-width='1'/%3E%3C/svg%3E") repeat-x;
+  opacity: 0.6;
+}
+
+.border-wanzi .border-pattern,
+.border-juancao .border-pattern {
+  display: block;
+}
+
+.border-juanzhou .border-pattern {
+  display: none;
+}
+
+.border-top {
+  top: 12rpx;
+  left: 40rpx;
+  right: 40rpx;
+  height: 8rpx;
+}
+
+.border-bottom {
+  bottom: 12rpx;
+  left: 40rpx;
+  right: 40rpx;
+  height: 8rpx;
+}
+
+.border-left {
+  top: 40rpx;
+  bottom: 40rpx;
+  left: 12rpx;
+  width: 8rpx;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 40'%3E%3Cpath d='M4,0 L4,10 L0,15 L4,20 L0,25 L4,30 L4,40' fill='none' stroke='%23D4AF37' stroke-width='1'/%3E%3C/svg%3E") repeat-y;
+}
+
+.border-right {
+  top: 40rpx;
+  bottom: 40rpx;
+  right: 12rpx;
+  width: 8rpx;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 40'%3E%3Cpath d='M4,0 L4,10 L8,15 L4,20 L8,25 L4,30 L4,40' fill='none' stroke='%23D4AF37' stroke-width='1'/%3E%3C/svg%3E") repeat-y;
+}
+
+.border-content {
+  position: relative;
+  z-index: 1;
+}
